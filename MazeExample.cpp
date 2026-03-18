@@ -22,8 +22,45 @@ using namespace std;
 */
 
 
-void SolveMaze(int row, int col, char maze[][100], int rowSz, int colSz, bool& foundEnd, string& finaldir, string currDir) {
+void SolveMaze(int row, int col, char maze[][100], int rowSize, int colSize, bool &foundEnd, string currDir, string &finalDir) {
 
+	//base cases
+	if (row < 0 || col < 0)
+	{
+		return;
+	}
+
+	if (maze[row][col] == 'F' || foundEnd)
+	{
+		finalDir = currDir;
+		foundEnd = true;
+		return;
+	}
+
+	if (maze[row][col] == '.')
+	{
+		return;
+	}
+
+	if (maze[row][col] == '@')
+	{
+		return;
+	}
+
+	maze[row][col] = '.';
+
+	SolveMaze(row-1, col, maze, rowSize, colSize, foundEnd, currDir + "U", finalDir); //up
+	SolveMaze(row+1, col, maze, rowSize, colSize, foundEnd, currDir + "D", finalDir); //down
+	SolveMaze(row, col-1, maze, rowSize, colSize, foundEnd, currDir + "L", finalDir); //left
+	SolveMaze(row, col+1, maze, rowSize, colSize, foundEnd, currDir + "R", finalDir); //right
+
+	//if I have explored all 4 directions & I didn't find the end
+	// then I will pick up the breadcrumb
+
+	if (!foundEnd)
+	{
+		maze[row][col] = ' ';
+	}
 }
 
 int main()
