@@ -25,6 +25,11 @@ using namespace std;
 void SolveMaze(int row, int col, char maze[][100], int rowSize, int colSize, bool &foundEnd, string currDir, string &finalDir) {
 
 	//base cases
+	if (foundEnd)
+	{
+		return;
+	}
+
 	if (row < 0 || col < 0)
 	{
 		return;
